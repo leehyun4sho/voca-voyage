@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2f94">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="학습 리포트">
+<meta name="robots" content="noindex">
+<title>주간 학습 리포트</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--bg:#f4f6fc;--ink:#0f1630;--mute:#5b6385;--blue:#1747c9;--navy:#0e2f94;--soft:#eef2ff;--card:#fff;--line:#dde3f6;--coral:#e2412f;--ok:#0f8a52}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:linear-gradient(160deg,var(--navy),var(--blue));color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 26px}
+.top .in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.top p{font-size:13px;opacity:.8;margin-top:3px}
+.top button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+main{max-width:560px;margin:-12px auto 0;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(15,22,48,.05)}
+.card+.card{margin-top:12px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 6px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:800;background:var(--blue);color:#fff;margin-top:18px}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:var(--soft);color:var(--blue)}
+.err{color:var(--coral);font-size:14px;margin-top:12px;min-height:1em}
+.hint{color:var(--mute);font-size:13px;line-height:1.55;margin-top:14px}
+.hello{font-size:15px;color:var(--mute);margin:0 2px 12px;padding-top:24px}
+.hello b{color:var(--ink);font-size:18px}
+.item{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.item img{width:64px;height:84px;object-fit:cover;object-position:top;border-radius:10px;background:var(--soft);flex:none}
+.item .t{font-weight:800;font-size:16px}
+.item .s{font-size:13px;color:var(--mute);margin-top:4px}
+.badge{display:inline-block;background:var(--coral);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+.empty{text-align:center;color:var(--mute);padding:40px 10px;line-height:1.6}
+.view{position:fixed;inset:0;background:#0b1024;z-index:10;display:flex;flex-direction:column}
+.view .bar{display:flex;align-items:center;justify-content:space-between;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;gap:10px}
+.view .bar b{font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view .bar a,.view .bar button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;text-decoration:none}
+.view .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(20px + env(safe-area-inset-bottom))}
+.view .sc img{display:block;width:100%;max-width:900px;margin:0 auto;background:#fff}
+.view .note{max-width:900px;margin:0 auto;color:#dfe5ff;font-size:15px;line-height:1.6;padding:14px 16px;white-space:pre-wrap}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:700}
+.tabs button.on{border-color:var(--blue);color:var(--blue);background:var(--soft)}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.row:first-child{border-top:0}
+.row img{width:40px;height:52px;object-fit:cover;object-position:top;border-radius:6px}
+.row .g{flex:1;min-width:0}
+.row button{border:0;background:var(--soft);color:var(--coral);border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px}
+.prev{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.prev img{width:70px;height:92px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line)}
+.foot{text-align:center;margin-top:28px}
+.foot button{background:none;border:0;color:var(--mute);font-size:12px;text-decoration:underline}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div><h1 id="hTitle">주간 학습 리포트</h1><p id="hSub">우리 아이의 한 주를 확인하세요</p></div><button id="outBtn" hidden>로그아웃</button></div></header>
+<main id="app"></main>
+
+<script>
+(() => {
+const BASE = 'https://csgmoppvetzivjdrrbhh.supabase.co';
+const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzZ21vcHB2ZXR6aXZqZHJyYmhoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1Mzc2NzUsImV4cCI6MjExMzExMzY3NX0.2UGvgKoH9prrGrPZ5dreKNzcqJZSsKGd2WlAmnWiWyw';
+const H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
+const PK = 'parent1.login', TK = 'parent1.tteacher', SK = 'parent1.seen';
+const $app = document.getElementById('app'), $out = document.getElementById('outBtn');
+const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)) } catch { return null } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+
+async function rpc(fn, args) {
+  const r = await fetch(BASE + '/rest/v1/rpc/' + fn, { method: 'POST', headers: H, body: JSON.stringify(args) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) { const e = new Error((j && j.message) || '연결에 실패했어요'); e.code = j && j.message; throw e }
+  return j;
+}
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'text') el.textContent = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null) el.append(c.nodeType ? c : document.createTextNode(c));
+  return el;
+}
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+function weekLabel(w) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(w || ''); if (!m) return w || '';
+  const a = new Date(+m[1], +m[2] - 1, +m[3]), b = new Date(a); b.setDate(a.getDate() + 6);
+  const th = new Date(a); th.setDate(a.getDate() + 3);
+  const nth = Math.floor((th.getDate() - 1) / 7) + 1;
+  return `${th.getMonth() + 1}월 ${nth}주차 (${a.getMonth() + 1}/${a.getDate()}~${b.getMonth() + 1}/${b.getDate()})`;
+}
+function monday(d = new Date()) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x }
+const ERR = { notfound: '이름이나 전화번호 뒤 4자리가 맞지 않아요.', bad: '전화번호 뒤 4자리 숫자를 입력해 주세요.', toomany: '여러 번 틀려서 잠시 막혔어요. 10분 뒤에 다시 해 주세요.', wrong: '비밀번호가 맞지 않아요.' };
+
+/* ---------- 학부모 ---------- */
+function loginView(msg) {
+  $out.hidden = true; setHead('주간 학습 리포트', '우리 아이의 한 주를 확인하세요');
+  const name = h('input', { autocomplete: 'off', placeholder: '예) 홍길동' });
+  const d = h('input', { inputmode: 'numeric', maxlength: 4, pattern: '[0-9]*', placeholder: '숫자 4자리' });
+  const err = h('div', { class: 'err', text: msg || '' });
+  const btn = h('button', { class: 'btn', text: '리포트 보기' });
+  const go = async () => {
+    err.textContent = ''; btn.disabled = true;
+    try {
+      const r = await rpc('parent_reports', { p_name: name.value.trim(), p_d: d.value.trim() });
+      if (!r.ok) { err.textContent = ERR[r.e] || '다시 시도해 주세요.'; return }
+      ls.set(PK, { n: name.value.trim(), d: d.value.trim() }); listView(name.value.trim(), r.reports);
+    } catch (e) { err.textContent = '인터넷 연결을 확인해 주세요.' }
+    finally { btn.disabled = false }
+  };
+  btn.addEventListener('click', go);
+  d.addEventListener('keydown', e => { if (e.key === 'Enter') go() });
+  $app.replaceChildren(
+    h('div', { class: 'card' },
+      h('label', { text: '학생 이름' }), name,
+      h('label', { text: '학생 전화번호 뒤 4자리' }), d,
+      btn, err,
+      h('p', { class: 'hint', text: '학원에 등록된 학생 이름과 전화번호 뒤 4자리로 들어올 수 있어요. 한 번 들어오면 이 휴대폰에서는 자동으로 열려요.' })),
+    h('div', { class: 'foot' }, h('button', { text: '선생님 메뉴', onclick: teacherView })));
+}
+function setHead(t, s) { document.getElementById('hTitle').textContent = t; document.getElementById('hSub').textContent = s }
+
+async function autoLogin() {
+  const p = ls.get(PK);
+  if (!p) return loginView();
+  $app.replaceChildren(h('div', { class: 'empty', text: '불러오는 중…' }));
+  try {
+    const r = await rpc('parent_reports', { p_name: p.n, p_d: p.d });
+    if (!r.ok) { ls.set(PK, null); return loginView(r.e === 'notfound' ? '등록 정보가 바뀌었어요. 다시 입력해 주세요.' : ERR[r.e]) }
+    listView(p.n, r.reports);
+  } catch { $app.replaceChildren(h('div', { class: 'empty' }, '인터넷 연결을 확인해 주세요.', h('button', { class: 'btn ghost', text: '다시 시도', onclick: autoLogin }))) }
+}
+
+function listView(name, reports) {
+  setHead(name + ' 학생', '주간 학습 리포트'); $out.hidden = false;
+  const seen = new Set(ls.get(SK) || []);
+  const items = reports.map(r => h('button', { class: 'item', onclick: () => { seen.add(r.id); ls.set(SK, [...seen]); openView(r); listView(name, reports) } },
+    h('img', { src: r.url, alt: '', loading: 'lazy' }),
+    h('div', {},
+      h('div', { class: 't' }, weekLabel(r.week), seen.has(r.id) ? null : h('span', { class: 'badge', text: 'NEW' })),
+      h('div', { class: 's', text: r.title || '주간 리포트' }))));
+  $app.replaceChildren(
+    h('p', { class: 'hello' }, h('b', { text: name }), ' 학생의 리포트 ', String(reports.length), '개'),
+    items.length ? h('div', {}, items) : h('div', { class: 'card empty', text: '아직 올라온 리포트가 없어요.\n매주 선생님이 올려 드려요.' }));
+}
+
+function openView(r) {
+  const v = h('div', { class: 'view' },
+    h('div', { class: 'bar' },
+      h('button', { text: '← 닫기', onclick: () => { v.remove(); document.body.style.overflow = '' } }),
+      h('b', { text: weekLabel(r.week) }),
+      h('a', { href: r.url, target: '_blank', rel: 'noopener', text: '크게 보기' })),
+    h('div', { class: 'sc' }, h('img', { src: r.url, alt: '주간 리포트' }), r.note ? h('div', { class: 'note', text: r.note }) : null));
+  document.body.style.overflow = 'hidden';
+  document.body.append(v);
+}
+$out.addEventListener('click', () => { ls.set(PK, null); ls.set(SK, null); loginView() });
+
+/* ---------- 선생님 ---------- */
+async function teacherView() {
+  $out.hidden = true; setHead('선생님 메뉴', '주간 리포트 올리기');
+  const t = ls.get(TK);
+  if (t) {
+    try { await rpc('voca_api', { p_token: t, p_reqs: [] }); return teacherHome(t) } catch { ls.set(TK, null) }
+  }
+  const pw = h('input', { type: 'password', placeholder: '단어 앱 선생님 비밀번호' });
+  const err = h('div', { class: 'err' });
+  const btn = h('button', { class: 'btn', text: '들어가기' });
+  const go = async () => {
+    btn.disabled = true; err.textContent = '';
+    try {
+      const r = await rpc('voca_teacher_login', { p_pw: pw.value });
+      if (!r.ok) { err.textContent = ERR[r.e] || '비밀번호가 맞지 않아요.'; return }
+      ls.set(TK, r.token); teacherHome(r.token);
+    } catch { err.textContent = '연결에 실패했어요.' } finally { btn.disabled = false }
+  };
+  btn.addEventListener('click', go); pw.addEventListener('keydown', e => { if (e.key === 'Enter') go() });
+  $app.replaceChildren(h('div', { class: 'card' }, h('label', { text: '선생님 비밀번호' }), pw, btn, err),
+    h('div', { class: 'foot' }, h('button', { text: '학부모 화면으로', onclick: autoLogin })));
+}
+
+async function upload(file) {
+  const ext = ((file.name.match(/\.([A-Za-z0-9]{1,5})$/) || [])[1] || 'png').toLowerCase();
+  const id = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
+  const path = 'reports/' + new Date().toISOString().slice(0, 7) + '/' + id + '.' + ext;
+  const r = await fetch(BASE + '/storage/v1/object/voca/' + path, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': file.type || 'image/png', 'x-upsert': 'false' }, body: file });
+  if (!r.ok) throw new Error('파일을 올리지 못했어요');
+  return BASE + '/storage/v1/object/public/voca/' + path;
+}
+
+async function teacherHome(tok) {
+  setHead('선생님 메뉴', '주간 리포트 올리기');
+  $app.replaceChildren(h('div', { class: 'empty', text: '불러오는 중…' }));
+  let roster = [];
+  try {
+    const r = await rpc('voca_api', { p_token: tok, p_reqs: [{ op: 'get', path: 'tconf/roster' }] });
+    const v = r.res[0]; roster = (v.ok && v.v.exists && v.v.data.list) || [];
+  } catch { ls.set(TK, null); return teacherView() }
+  roster.sort((a, b) => a.n.localeCompare(b.n, 'ko'));
+  const byRid = Object.fromEntries(roster.map(s => [s.r, s.n]));
+  let tab = 'up';
+  const body = h('div');
+  const tabs = h('div', { class: 'tabs' });
+  const draw = () => {
+    tabs.replaceChildren(
+      h('button', { class: tab === 'up' ? 'on' : null, text: '올리기', onclick: () => { tab = 'up'; draw() } }),
+      h('button', { class: tab === 'list' ? 'on' : null, text: '올린 리포트', onclick: () => { tab = 'list'; draw() } }));
+    tab === 'up' ? drawUp() : drawList();
+  };
+  function drawUp() {
+    const sel = h('select', {}, h('option', { value: '', text: '학생 선택' }), roster.map(s => h('option', { value: s.r, text: s.n + ' (' + s.d + ')' })));
+    const wk = h('input', { type: 'date', value: ymd(monday()) });
+    const title = h('input', { placeholder: '예) 12월 3주차 학습 리포트 (비워도 돼요)' });
+    const note = h('textarea', { rows: 3, placeholder: '학부모님께 한마디 (비워도 돼요)' });
+    const file = h('input', { type: 'file', accept: 'image/*' });
+    const prev = h('div', { class: 'prev' });
+    file.addEventListener('change', () => prev.replaceChildren(...[...file.files].map(f => h('img', { src: URL.createObjectURL(f) }))));
+    const msg = h('div', { class: 'err' });
+    const btn = h('button', { class: 'btn', text: '올리기' });
+    btn.addEventListener('click', async () => {
+      msg.style.color = ''; msg.textContent = '';
+      if (!sel.value) return msg.textContent = '학생을 골라 주세요.';
+      if (!file.files[0]) return msg.textContent = '리포트 사진을 골라 주세요.';
+      btn.disabled = true; btn.textContent = '올리는 중…';
+      try {
+        const w = ymd(monday(new Date(wk.value + 'T12:00')));
+        const url = await upload(file.files[0]);
+        await rpc('parent_add_report', { p_token: tok, p_rid: sel.value, p_week: w, p_title: title.value.trim(), p_note: note.value.trim(), p_url: url });
+        msg.style.color = 'var(--ok)'; msg.textContent = byRid[sel.value] + ' 학생 리포트를 올렸어요.';
+        file.value = ''; prev.replaceChildren(); note.value = ''; sel.value = '';
+      } catch (e) { msg.textContent = e.message || '실패했어요.' }
+      finally { btn.disabled = false; btn.textContent = '올리기' }
+    });
+    body.replaceChildren(h('div', { class: 'card' },
+      h('label', { text: '학생' }), sel,
+      h('label', { text: '어느 주 리포트인가요? (그 주 아무 날짜)' }), wk,
+      h('label', { text: '제목' }), title,
+      h('label', { text: '리포트 사진 (PNG)' }), file, prev,
+      h('label', { text: '메모' }), note,
+      btn, msg,
+      h('p', { class: 'hint', text: '학생 목록은 단어 앱의 학생 관리와 같아요. 학부모님은 학생 이름과 전화번호 뒤 4자리로 들어와요.' })));
+  }
+  async function drawList() {
+    body.replaceChildren(h('div', { class: 'empty', text: '불러오는 중…' }));
+    try {
+      const list = await rpc('parent_list_all', { p_token: tok });
+      if (!list.length) return body.replaceChildren(h('div', { class: 'card empty', text: '아직 올린 리포트가 없어요.' }));
+      body.replaceChildren(h('div', { class: 'card' }, list.map(r => h('div', { class: 'row' },
+        h('a', { href: r.url, target: '_blank', rel: 'noopener' }, h('img', { src: r.url, alt: '', loading: 'lazy' })),
+        h('div', { class: 'g' }, h('b', { text: byRid[r.rid] || '(퇴원/삭제된 학생)' }), h('div', { class: 'hint', style: 'margin:2px 0 0', text: weekLabel(r.week) })),
+        h('button', { text: '내리기', onclick: async ev => { ev.target.disabled = true; try { await rpc('parent_hide_report', { p_token: tok, p_id: r.id }); drawList() } catch { ev.target.disabled = false } } })))));
+    } catch { body.replaceChildren(h('div', { class: 'card empty', text: '불러오지 못했어요.' })) }
+  }
+  $app.replaceChildren(tabs, body,
+    h('div', { class: 'foot' }, h('button', { text: '선생님 로그아웃', onclick: () => { ls.set(TK, null); loginView() } })));
+  draw();
+}
+
+if (location.hash === '#teacher') teacherView(); else autoLogin();
+})();
+</script>
+</body>
+</html>
