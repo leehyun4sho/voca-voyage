@@ -41,9 +41,11 @@ body.lding{background:#fff radial-gradient(#111 2.2px,transparent 2.6px) 0 0/26p
 .bub:after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
 .dots i{font-style:normal;animation:blink 1.2s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
 @keyframes bob{50%{transform:translateY(-8px)}}
-svg.ldm{animation:walk 4.8s linear infinite;transform-origin:50% 95%}
-@keyframes walk{0%{transform:translate(-70px,0) rotate(-5deg)}6.25%{transform:translate(-52px,-7px) rotate(0)}12.5%{transform:translate(-35px,0) rotate(5deg)}18.75%{transform:translate(-17px,-7px) rotate(0)}25%{transform:translate(0,0) rotate(-5deg)}31.25%{transform:translate(17px,-7px) rotate(0)}37.5%{transform:translate(35px,0) rotate(5deg)}43.75%{transform:translate(52px,-7px) rotate(0)}50%{transform:translate(70px,0) rotate(-5deg)}56.25%{transform:translate(52px,-7px) rotate(0)}62.5%{transform:translate(35px,0) rotate(5deg)}68.75%{transform:translate(17px,-7px) rotate(0)}75%{transform:translate(0,0) rotate(-5deg)}81.25%{transform:translate(-17px,-7px) rotate(0)}87.5%{transform:translate(-35px,0) rotate(5deg)}93.75%{transform:translate(-52px,-7px) rotate(0)}100%{transform:translate(-70px,0) rotate(-5deg)}}@keyframes blink{0%,60%,100%{opacity:.2}30%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.ldm,.dots i{animation:none}}
+.wk{width:104px;margin:0 auto;animation:wkx 6s linear infinite}.ws{width:104px;height:200px;background-size:416px 200px;background-repeat:no-repeat;animation:wsf .64s steps(4) infinite}
+.wsh{display:block;width:80px;height:10px;margin:-6px auto 0;border-radius:50%;background:rgba(0,0,0,.22)}
+@keyframes wsf{to{background-position-x:-416px}}
+@keyframes wkx{0%{transform:translateX(-95px) scaleX(1)}49.9%{transform:translateX(95px) scaleX(1)}50%{transform:translateX(95px) scaleX(-1)}99.9%{transform:translateX(-95px) scaleX(-1)}100%{transform:translateX(-95px) scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.ldm,.dots i,.wk,.ws{animation:none}}
 </style>
 </head>
 <body>
@@ -94,9 +96,9 @@ function login(){
 }
 function loading(){
   let u=LS.get('ldg',null);const ok=x=>typeof x==='string'&&/^https:\/\/csgmoppvetzivjdrrbhh\.supabase\.co\/storage\/v1\/object\/public\/voca\/x\/[0-9a-f]{32}\/[bh]_[a-z0-9_]+\.webp$/.test(x);
-  if(!Array.isArray(u)||u.length!==2||!u.every(ok))u=null;else{const f=u[0].slice(0,u[0].lastIndexOf('/')+1);u=[f+'b_tee.webp',f+'h_bob_round_brown.webp']}
+  if(!Array.isArray(u)||u.length!==2||!u.every(ok))u=null;else{const f=u[0].slice(0,u[0].lastIndexOf('/')+1);u=f+'walk.webp'}
   document.body.classList.add('lding');
-  root.innerHTML=`<div class="ld"><div class="bub">잠깐만 기다려줘!<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>${u?`<svg class="ldm" viewBox="0 0 100 110" aria-hidden="true"><ellipse cx="50" cy="104.5" rx="22" ry="4" fill="rgba(0,0,0,.25)"/><image href="${esc(u[0])}" x="21.2" y="4" width="57.6" height="102"/><image href="${esc(u[1])}" x="21.2" y="4" width="57.6" height="102"/></svg>`:'<img class="logo ldm" src="my-192.png" alt="">'}<p class="sub" style="margin-top:14px">MY! 단어 여행을 여는 중</p></div>`;
+  root.innerHTML=`<div class="ld"><div class="bub">잠깐만 기다려줘!<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>${u?`<div class="wk"><div class="ws" style="background-image:url(${esc(u)})"></div><i class="wsh"></i></div>`:'<img class="logo ldm" src="my-192.png" alt="">'}<p class="sub" style="margin-top:14px">MY! 단어 여행을 여는 중</p></div>`;
 }
 async function boot(){
   if(!VOCA.hasToken())return login();
