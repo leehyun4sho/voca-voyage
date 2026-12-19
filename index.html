@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://csgmoppvetzivjdrrbhh.supabase.co https://leehyun4sho.github.io; media-src 'self' data: blob: https://csgmoppvetzivjdrrbhh.supabase.co; connect-src https://csgmoppvetzivjdrrbhh.supabase.co; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MY!</title>
 <meta name="theme-color" content="#0e2f94">
@@ -87,7 +88,7 @@ async function boot(){
   let r;
   try{r=await VOCA.app()}
   catch(e){if(e.code==='blocked')return info('이 앱을 더 이상 쓸 수 없어요.','학원으로 문의해 주세요.');if(e.code==='nosession'){VOCA.drop();return login()}return info('연결하지 못했어요.','인터넷 연결을 확인하고 다시 시도해 주세요.',true)}
-  try{const f=await fetch(r.url);if(!f.ok)throw 0;const t=await f.text();if(t.length<1000)throw 0;document.open();document.write(t);document.close()}
+  try{if(!/^https:\/\/csgmoppvetzivjdrrbhh\.supabase\.co\/storage\/v1\/object\/public\/voca\/x\/[0-9a-f]{32}\/a[0-9a-f]{8,}\.txt$/.test(r.url))throw 0;const f=await fetch(r.url,{cache:'no-store'});if(!f.ok)throw 0;const buf=await f.arrayBuffer();if(r.h){const d=await crypto.subtle.digest('SHA-256',buf);if([...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')!==r.h)throw 0}const t=new TextDecoder().decode(buf);if(t.length<1000)throw 0;document.open();document.write(t);document.close()}
   catch{info('앱을 불러오지 못했어요.','잠시 뒤 다시 시도해 주세요.',true)}
 }
 boot();
