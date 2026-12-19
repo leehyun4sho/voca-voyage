@@ -35,6 +35,12 @@ input.num{font-size:22px;letter-spacing:.3em;text-align:center}
 .fine{text-align:center;color:#d6e0ff;font-size:13px;margin:12px 0 0}
 .link{background:none;color:#fff;text-decoration:underline;font-size:14px;cursor:pointer}
 .c{text-align:center;margin:6px 0 0}
+.ld{text-align:center}.ldm{width:170px;height:187px;display:block;margin:0 auto;animation:bob 1.6s ease-in-out infinite}img.ldm{width:96px;height:96px;margin-top:10px}
+.bub{display:inline-block;position:relative;background:#fff;color:#14204a;font-size:20px;padding:12px 18px;border-radius:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.bub:after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.dots i{font-style:normal;animation:blink 1.2s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes blink{0%,60%,100%{opacity:.2}30%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ldm,.dots i{animation:none}}
 </style>
 </head>
 <body>
@@ -83,8 +89,14 @@ function login(){
       fail(MSG[r.e]||'들어가지 못했어요.');
     }catch{fail('확인하지 못했어요. 잠시 뒤 다시 해 주세요.')}};
 }
+function loading(){
+  let u=LS.get('ldg',null);const ok=x=>typeof x==='string'&&/^https:\/\/csgmoppvetzivjdrrbhh\.supabase\.co\/storage\/v1\/object\/public\/voca\/x\/[0-9a-f]{32}\/[bh]_[a-z0-9_]+\.webp$/.test(x);
+  if(!Array.isArray(u)||u.length!==2||!u.every(ok))u=null;
+  root.innerHTML=`<div class="ld"><div class="bub">잠깐만 기다려줘!<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>${u?`<svg class="ldm" viewBox="0 0 100 110" aria-hidden="true"><ellipse cx="50" cy="104.5" rx="22" ry="4" fill="rgba(0,0,0,.22)"/><image href="${esc(u[0])}" x="21.2" y="4" width="57.6" height="102"/><image href="${esc(u[1])}" x="21.2" y="4" width="57.6" height="102"/></svg>`:'<img class="logo ldm" src="my-192.png" alt="">'}<p class="sub" style="margin-top:14px">MY! 단어 여행을 여는 중</p></div>`;
+}
 async function boot(){
   if(!VOCA.hasToken())return login();
+  loading();
   let r;
   try{r=await VOCA.app()}
   catch(e){if(e.code==='blocked')return info('이 앱을 더 이상 쓸 수 없어요.','학원으로 문의해 주세요.');if(e.code==='nosession'){VOCA.drop();return login()}return info('연결하지 못했어요.','인터넷 연결을 확인하고 다시 시도해 주세요.',true)}
