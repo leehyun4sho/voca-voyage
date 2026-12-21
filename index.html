@@ -59,16 +59,16 @@ const LS={get(k,d){try{return JSON.parse(localStorage.getItem('voca1.'+k))??d}ca
 const wipe=()=>{for(const k of['prog','days','sess','xp','coins','own','eq','wu','dmseen','login','range','hat','room','gifted'])try{localStorage.removeItem('voca1.'+k)}catch{}};
 const head='<img class="logo" src="my-192.png" alt=""><h1>MY! 단어 여행</h1>';
 const st={t:false,pin:null,msg:''};
-const MSG={dup:'같은 이름인 친구가 있어요. 선생님께 물어보세요.',notfound:'등록된 이름이 아니에요. 이름을 확인하거나 선생님께 물어보세요.',blocked:'이 앱을 더 이상 쓸 수 없어요. 학원으로 문의해 주세요.',toomany:'여러 번 틀렸어요. 잠시 뒤에 다시 해 주세요.',devices:'이미 기기 2대에 등록돼 있어요. 기기를 바꿨다면 선생님께 기기 초기화를 부탁하세요.',update:'앱이 새로 바뀌었어요. 화면을 새로고침한 뒤 다시 해 주세요.',wrong:'비밀번호가 맞지 않아요.',wrongpin:'비밀번호가 맞지 않아요. 잊었다면 선생님께 비밀번호 초기화를 부탁하세요.',badpin:'숫자 4~6자리로 정해 주세요.',bad:'숫자 4개를 넣어 주세요.'};
+const MSG={dup:'같은 이름인 친구가 있어요. 선생님께 물어보세요.',notfound:'등록된 이름이 아니에요. 이름을 확인하거나 선생님께 물어보세요.',blocked:'이 앱을 더 이상 쓸 수 없어요. 학원으로 문의해 주세요.',toomany:'여러 번 틀렸어요. 잠시 뒤에 다시 해 주세요.',devices:'이미 기기 2대에 등록돼 있어요. 기기를 바꿨다면 선생님께 기기 초기화를 부탁하세요.',update:'앱이 새로 바뀌었어요. 화면을 새로고침한 뒤 다시 해 주세요.',wrong:'비밀번호가 맞지 않아요.',wrongpin:'비밀번호가 맞지 않아요. 잊었다면 선생님께 비밀번호 초기화를 부탁하세요.',badpin:'비밀번호는 4~30자로 정해 주세요.',bad:'숫자 4개를 넣어 주세요.'};
 function info(t,sub,retry){document.body.classList.remove('lding');root.innerHTML=`${head}<p class="sub">${esc(t)}</p>${sub?`<p class="fine">${esc(sub)}</p>`:''}${retry?'<p class="c"><button class="btn" id="re" style="padding:0 24px">다시 시도</button></p>':''}`;retry&&($('#re').onclick=()=>location.reload())}
 function login(){
   root.innerHTML=`${head}<p class="sub">${st.t?'선생님 비밀번호를 넣어 주세요.':st.pin?(st.pin.mode==='set'?'나만의 비밀번호를 정해 주세요.':'비밀번호를 넣어 주세요.'):'이름을 넣어 주세요.'}</p>
   <form id="lf">${st.t?`<label>선생님 비밀번호<input id="lg-p" type="password" autocomplete="current-password"></label>`:st.pin?`
     <div style="font-size:18px">${esc(st.pin.n)} 학생</div>
     ${st.pin.mode==='set'?`<p class="note">처음 들어왔어요! 다른 친구가 내 계정에 못 들어오게 나만 아는 비밀번호를 정해요. 잊어버리지 않게 조심하세요.</p>
-    <label>새 비밀번호 (숫자 4~6자리)<input class="num" id="lg-p1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>
-    <label>한 번 더<input class="num" id="lg-p2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>`
-    :`<label>내 비밀번호<input class="num" id="lg-p1" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password"></label>`}`:`
+    <label>새 비밀번호 (4~30자, 글자·숫자·기호 모두 돼요)<input id="lg-p1" type="password" maxlength="30" autocomplete="new-password" autocapitalize="off"></label>
+    <label>한 번 더<input id="lg-p2" type="password" maxlength="30" autocomplete="new-password" autocapitalize="off"></label>`
+    :`<label>내 비밀번호<input id="lg-p1" type="password" maxlength="30" autocomplete="current-password" autocapitalize="off"></label>`}`:`
     <label>이름<input id="lg-n" maxlength="20" autocomplete="name" placeholder="예: 김하늘" value="${esc(LS.get('login',null)?.n||'')}"></label>`}
     <div id="lg-msg" class="msg">${esc(st.msg)}</div><button class="btn" id="lg-go">들어가기</button></form>
   <p class="fine">선생님이 등록한 학생만 들어갈 수 있어요. 한 사람당 기기 2대(예: 폰과 패드)까지 등록돼요.</p>
@@ -82,7 +82,7 @@ function login(){
     try{
       if(st.t)r=await VOCA.teacherLogin($('#lg-p').value);
       else if(st.pin){const a=$('#lg-p1').value.trim(),b=$('#lg-p2');
-        if(!/^\d{4,6}$/.test(a))return fail('숫자 4~6자리를 넣어 주세요.');
+        if(a.length<4||a.length>30)return fail('비밀번호는 4자 이상으로 넣어 주세요.');
         if(b&&b.value.trim()!==a)return fail('두 번 넣은 비밀번호가 서로 달라요.');
         r=await VOCA.login(st.pin.n,st.pin.d,a);if(r.ok)LS.set('name',st.pin.n);
         else if(r.e==='setpin'||r.e==='needpin'){st.pin.mode=r.e==='setpin'?'set':'need';st.msg=r.e==='setpin'?'비밀번호가 초기화됐어요. 새로 정해 주세요.':'';return login()}}
