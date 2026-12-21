@@ -123,7 +123,7 @@ window.VOCA = {
     try { const r = await api([]); return { role: r.role, self: r.self } }
     catch (e) { if (e.code === 'blocked' || e.code === 'nosession') return null; throw e }
   },
-  async login(name, d, pin) { const r = await rpc('voca_login3', { p_name: name, p_d: d, p_dev: dev, p_pin: pin || null }); if (r.ok) { setToken(r.token); stopped = false } return r },
+  async login(name, d, pin) { const r = d ? await rpc('voca_login3', { p_name: name, p_d: d, p_dev: dev, p_pin: pin || null }) : await rpc('voca_login4', { p_name: name, p_dev: dev, p_pin: pin || null }); if (r.ok) { setToken(r.token); stopped = false } return r },
   async teacherLogin(pw) { const r = await rpc('voca_teacher_login', { p_pw: pw }); if (r.ok) { setToken(r.token); stopped = false } return r },
   async changePw(o, n) { return rpc('voca_teacher_pw', { p_token: token, p_old: o, p_new: n }) },
   app: () => rpc('voca_app', { p_token: token }),
