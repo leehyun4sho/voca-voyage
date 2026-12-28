@@ -58,7 +58,7 @@ body.lding{background:#fff radial-gradient(#111 2.2px,transparent 2.6px) 0 0/26p
 </style>
 </head>
 <body>
-<div class="box"><div class="in" id="root"><img class="logo" src="my-192.png" alt=""><h1>MY!</h1><p class="sub">여는 중…</p></div></div>
+<div class="box"><div class="in" id="root"><img class="logo" src="my5-192.png" alt=""><h1>MY!</h1><p class="sub">여는 중…</p></div></div>
 <script src="voca.js?v=3"></script>
 <script>
 (()=>{
@@ -66,7 +66,7 @@ const $=s=>document.querySelector(s),root=$('#root');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('voca1.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('voca1.'+k,JSON.stringify(v))}catch{}}};
 const wipe=()=>{for(const k of['prog','days','sess','xp','coins','own','eq','wu','dmseen','login','range','hat','room','gifted'])try{localStorage.removeItem('voca1.'+k)}catch{}};
-const head='<img class="logo" src="my-192.png" alt=""><h1>MY!</h1>';
+const head='<img class="logo" src="my5-192.png" alt=""><h1>MY!</h1>';
 const st={t:false,pin:null,msg:''};
 const MSG={dup:'같은 이름인 친구가 있어요. 선생님께 물어보세요.',notfound:'등록된 이름이 아니에요. 이름을 확인하거나 선생님께 물어보세요.',blocked:'이 앱을 더 이상 쓸 수 없어요. 학원으로 문의해 주세요.',toomany:'여러 번 틀렸어요. 잠시 뒤에 다시 해 주세요.',devices:'이미 기기 2대에 등록돼 있어요. 기기를 바꿨다면 선생님께 기기 초기화를 부탁하세요.',update:'앱이 새로 바뀌었어요. 화면을 새로고침한 뒤 다시 해 주세요.',wrong:'비밀번호가 맞지 않아요.',wrongpin:'비밀번호가 맞지 않아요. 잊었다면 선생님께 비밀번호 초기화를 부탁하세요.',badpin:'비밀번호는 4~30자로 정해 주세요.',bad:'숫자 4개를 넣어 주세요.'};
 function info(t,sub,retry){document.body.classList.remove('lding');root.innerHTML=`${head}<p class="sub">${esc(t)}</p>${sub?`<p class="fine">${esc(sub)}</p>`:''}${retry?'<p class="c"><button class="btn" id="re" style="padding:0 24px">다시 시도</button></p>':''}`;retry&&($('#re').onclick=()=>location.reload())}
@@ -106,7 +106,7 @@ function loading(){
   let u=LS.get('ldg',null);const ok=x=>typeof x==='string'&&/^https:\/\/csgmoppvetzivjdrrbhh\.supabase\.co\/storage\/v1\/object\/public\/voca\/x\/[0-9a-f]{32}\/[bh]_[a-z0-9_]+\.webp$/.test(x);
   if(!Array.isArray(u)||u.length!==2||!u.every(ok))u=null;else{const f=u[0].slice(0,u[0].lastIndexOf('/')+1);u=f+'walk.webp'}
   document.body.classList.add('lding');
-  root.innerHTML=`<div class="ld"><div class="bub">잠깐만 기다려줘!<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>${u?`<div class="wk"><div class="ws" style="background-image:url(${esc(u)})"></div><i class="wsh"></i></div>`:'<img class="logo ldm" src="my-192.png" alt="">'}<p class="sub" style="margin-top:14px">MY! 여는 중</p></div>`;
+  root.innerHTML=`<div class="ld"><div class="bub">잠깐만 기다려줘!<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>${u?`<div class="wk"><div class="ws" style="background-image:url(${esc(u)})"></div><i class="wsh"></i></div>`:'<img class="logo ldm" src="my5-192.png" alt="">'}<p class="sub" style="margin-top:14px">MY! 여는 중</p></div>`;
 }
 async function boot(){
   if(!VOCA.hasToken())return login();
